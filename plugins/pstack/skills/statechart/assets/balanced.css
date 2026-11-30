@@ -26,6 +26,20 @@
   --possible-line: #a75b00;
   --possible-text: #6b3a00;
   --repeat-line: #7844bd;
+  --lean-focus-fill: #e6f4fe;
+  --lean-focus-text: #113264;
+  --lean-sub-fill: #edf2fe;
+  --lean-sub-line: #3e63dd;
+  --lean-sub-text: #1f2d5c;
+  --lean-term-fill: #e0f8f3;
+  --lean-term-line: #12a594;
+  --lean-term-text: #0d3d38;
+  --lean-closed-fill: #e6f6eb;
+  --lean-closed-line: #30a46c;
+  --lean-closed-text: #193b2d;
+  --lean-folded-fill: #f4f0fe;
+  --lean-folded-line: #6e56cf;
+  --lean-folded-text: #2f265f;
 }
 .pele[data-appearance="dark"] {
   --pele-bg: #111113;
@@ -47,6 +61,20 @@
   --possible-line: #db9a42;
   --possible-text: #ffd8a8;
   --repeat-line: #c49bff;
+  --lean-focus-fill: #0d2847;
+  --lean-focus-text: #c2e6ff;
+  --lean-sub-fill: #182449;
+  --lean-sub-line: #5472e4;
+  --lean-sub-text: #d6e1ff;
+  --lean-term-fill: #0d2d2a;
+  --lean-term-line: #0eb39e;
+  --lean-term-text: #adf0dd;
+  --lean-closed-fill: #132d21;
+  --lean-closed-line: #33b074;
+  --lean-closed-text: #b1f1cb;
+  --lean-folded-fill: #291f43;
+  --lean-folded-line: #8e7ff8;
+  --lean-folded-text: #e2ddfe;
 }
 @media (prefers-color-scheme: dark) {
   .pele[data-appearance="auto"] {
@@ -69,6 +97,20 @@
     --possible-line: #db9a42;
     --possible-text: #ffd8a8;
     --repeat-line: #c49bff;
+    --lean-focus-fill: #0d2847;
+    --lean-focus-text: #c2e6ff;
+    --lean-sub-fill: #182449;
+    --lean-sub-line: #5472e4;
+    --lean-sub-text: #d6e1ff;
+    --lean-term-fill: #0d2d2a;
+    --lean-term-line: #0eb39e;
+    --lean-term-text: #adf0dd;
+    --lean-closed-fill: #132d21;
+    --lean-closed-line: #33b074;
+    --lean-closed-text: #b1f1cb;
+    --lean-folded-fill: #291f43;
+    --lean-folded-line: #8e7ff8;
+    --lean-folded-text: #e2ddfe;
   }
 }
 .pele .pele-cluster > rect { fill: var(--pele-surface-alt); stroke: var(--pele-border); }
@@ -99,3 +141,104 @@
 }
 
 .pele .pele-state > rect { rx: 5px; }
+
+/* Lean 4 flowcharts: lemmas.mmd and proof.mmd draw nodes as rect, polygon or circle. */
+.pele .target > rect,
+.pele .target > polygon,
+.pele .target > circle {
+  fill: var(--lean-focus-fill) !important;
+  stroke: var(--pele-accent) !important;
+  stroke-width: 2.5px !important;
+}
+.pele .target > text { fill: var(--lean-focus-text) !important; }
+.pele .goalRoot > rect,
+.pele .goalRoot > polygon,
+.pele .goalRoot > circle {
+  fill: var(--lean-focus-fill) !important;
+  stroke: var(--pele-accent) !important;
+  stroke-width: 2px !important;
+}
+.pele .goalRoot > text { fill: var(--lean-focus-text) !important; }
+.pele .subRoot > rect,
+.pele .subRoot > polygon,
+.pele .subRoot > circle {
+  fill: var(--lean-sub-fill) !important;
+  stroke: var(--lean-sub-line) !important;
+  stroke-width: 2px !important;
+}
+.pele .subRoot > text { fill: var(--lean-sub-text) !important; }
+.pele .termRoot > rect,
+.pele .termRoot > polygon,
+.pele .termRoot > circle {
+  fill: var(--lean-term-fill) !important;
+  stroke: var(--lean-term-line) !important;
+  stroke-width: 2px !important;
+}
+.pele .termRoot > text { fill: var(--lean-term-text) !important; }
+.pele .closed > rect,
+.pele .closed > polygon,
+.pele .closed > circle {
+  fill: var(--lean-closed-fill) !important;
+  stroke: var(--lean-closed-line) !important;
+  stroke-width: 1.5px !important;
+}
+.pele .closed > text { fill: var(--lean-closed-text) !important; }
+.pele .folded > rect,
+.pele .folded > polygon,
+.pele .folded > circle {
+  fill: var(--lean-folded-fill) !important;
+  stroke: var(--lean-folded-line) !important;
+  stroke-width: 1.5px !important;
+}
+.pele .folded > text { fill: var(--lean-folded-text) !important; }
+.pele .stub > rect,
+.pele .stub > polygon,
+.pele .stub > circle {
+  fill: var(--pele-surface) !important;
+  stroke: var(--pele-border) !important;
+  stroke-width: 1.5px !important;
+  stroke-dasharray: 5 3 !important;
+}
+.pele .stub > text { fill: var(--pele-muted) !important; }
+.pele .note > rect,
+.pele .note > polygon,
+.pele .note > circle {
+  fill: var(--pele-bg) !important;
+  stroke: var(--pele-surface-alt) !important;
+  stroke-width: 1px !important;
+}
+.pele .note > text { fill: var(--pele-muted) !important; }
+.pele .open > rect,
+.pele .open > polygon,
+.pele .open > circle,
+.pele .axiom > rect,
+.pele .axiom > polygon,
+.pele .axiom > circle,
+.pele .restsOn > rect,
+.pele .restsOn > polygon,
+.pele .restsOn > circle {
+  fill: var(--possible-fill) !important;
+  stroke: var(--possible-line) !important;
+  stroke-width: 2.5px !important;
+}
+.pele .open > text, .pele .axiom > text, .pele .restsOn > text { fill: var(--possible-text) !important; }
+.pele .sorry > rect,
+.pele .sorry > polygon,
+.pele .sorry > circle,
+.pele .error > rect,
+.pele .error > polygon,
+.pele .error > circle,
+.pele .native > rect,
+.pele .native > polygon,
+.pele .native > circle {
+  fill: var(--violation) !important;
+  stroke: var(--violation) !important;
+  stroke-width: 2.5px !important;
+}
+.pele .sorry > text, .pele .error > text, .pele .native > text { fill: var(--violation-text) !important; }
+.pele .doubtPath > rect,
+.pele .doubtPath > polygon,
+.pele .doubtPath > circle {
+  stroke: var(--violation) !important;
+  stroke-width: 2.5px !important;
+}
