@@ -14,7 +14,7 @@
     },
     "plugins/pstack/skills/poteto-mode/playbooks/opening-a-pr.md": {
       "kind": "policy",
-      "why": "Carries the rule from Michael Denyer's pstack-claude that every live agent holding a worktree is stopped, and the stop confirmed, before a commit, merge, or deploy from it, and drops the reset --hard between delegates on one branch so that each writer gets its own worktree and the PR opens from a T3 thread's branch.",
+      "why": "Carries the rule from Michael Denyer's pstack-claude that every live agent holding a worktree is stopped, and the stop confirmed, before a commit, merge, or deploy from it.",
       "since": "2.0.0-rc.2",
       "upstream": "not-proposed"
     },
@@ -112,6 +112,12 @@
       "kind": "port-feature",
       "why": "Reads Harry's bundled theme asset rather than a duplicated CSS block in the rendering guide, retaining upstream's corpus and class coverage tests.",
       "since": "2.2.2-harry.1",
+      "upstream": "not-proposed"
+    },
+    "plugins/pstack/skills/statechart/scripts/test/lean-render.test.ts": {
+      "kind": "port-feature",
+      "why": "Reads Harry's bundled theme asset for the Lean 4 flowchart classes, since the fork's rendering guide carries no CSS block, retaining upstream's corpus render and parse tests.",
+      "since": "2.9.1-harry.1",
       "upstream": "not-proposed"
     }
   }
